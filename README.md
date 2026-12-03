@@ -1,0 +1,76 @@
+# ScrapingRabbit examples
+
+One small, runnable example for every endpoint of the [ScrapingRabbit API](https://scrapingrabbit.com/docs), in curl, Node and Python. Each folder under `examples/` holds `curl.sh`, `example.mjs` and `example.py`. They all do the same thing: send the request with the endpoint's documented sample input, stop on an error, and print the data.
+
+The examples are generated from the API's own [OpenAPI file](https://scrapingrabbit.com/openapi.json), so the paths, parameters and sample inputs match the live API.
+
+## Run one
+
+Sign in at [scrapingrabbit.com/login](https://scrapingrabbit.com/login). A new account gets 100 free credits and a first API key, shown once on the dashboard. Keys start with `sr_live_`.
+
+```bash
+export SCRAPINGRABBIT_API_KEY=sr_live_your_key
+
+sh examples/walmart-autocomplete/curl.sh
+node examples/walmart-autocomplete/example.mjs        # Node 18 or newer
+python3 examples/walmart-autocomplete/example.py      # needs: pip install requests
+```
+
+A call costs the credits listed below, and only when it returns data. A failed call is free.
+
+## Endpoints
+
+<!-- endpoints:start -->
+| Endpoint | What it does | Credits | Sample input |
+| --- | --- | --- | --- |
+| [`/account/credits`](examples/account-credits) | Credit balance | free | none |
+| [`/amazon/autocomplete`](examples/amazon-autocomplete) | Amazon Autocomplete API | 1 | `query=wireless mouse` |
+| [`/amazon/bestsellers`](examples/amazon-bestsellers) | Amazon Best Sellers API | 1 | `category_id=electronics` |
+| [`/amazon/search`](examples/amazon-search) | Amazon Product Search API | 1 | `query=wireless mouse` |
+| [`/apple/reviews`](examples/apple-reviews) | App Store Reviews API | 1 | `product_id=1232780281` |
+| [`/apple/search`](examples/apple-search) | App Store Search API | 1 | `query=notion` |
+| [`/email/verify`](examples/email-verify) | Email Verification API | 1 | `email=hello@example.com` |
+| [`/google/autocomplete`](examples/google-autocomplete) | Google Autocomplete API | 1 | `query=youtube transcript` |
+| [`/google/maps`](examples/google-maps) | Google Maps Search API | 5 | `query=coffee in austin tx` |
+| [`/google/news`](examples/google-news) | Google News API | 5 | `query=openai` |
+| [`/google/trends`](examples/google-trends) | Google Trends API | 5 | `query=chatgpt` |
+| [`/instagram/highlights`](examples/instagram-highlights) | Instagram Highlights API | 5 | `username=nasa` |
+| [`/instagram/profile`](examples/instagram-profile) | Instagram Profile API | 5 | `username=nasa` |
+| [`/instagram/username/check`](examples/instagram-username-check) | Instagram Username Availability API | 5 | `username=nasa` |
+| [`/seo/domain-age`](examples/seo-domain-age) | Domain Age API | 1 | `domain=example.com` |
+| [`/seo/domain-authority`](examples/seo-domain-authority) | Domain Authority API | 1 | `domain=example.com` |
+| [`/seo/website-traffic`](examples/seo-website-traffic) | Website Traffic API | 1 | `domain=github.com` |
+| [`/snapchat/profile`](examples/snapchat-profile) | Snapchat Profile API | 5 | `username=kyliejenner` |
+| [`/tiktok/engagement`](examples/tiktok-engagement) | TikTok Engagement Rate API | 5 | `username=zachking` |
+| [`/tiktok/profile`](examples/tiktok-profile) | TikTok Profile API | 5 | `username=zachking` |
+| [`/tiktok/transcript`](examples/tiktok-transcript) | TikTok Transcript API | 5 | `url=https://www.tiktok.com/@mrbeast/video/7697653789007908126` |
+| [`/tiktok/username/check`](examples/tiktok-username-check) | TikTok Username Availability API | 5 | `username=zachking` |
+| [`/twitter/transcript`](examples/twitter-transcript) | X Video Transcript API | 5 | `url=https://x.com/NASA/status/2119833829389041896` |
+| [`/walmart/autocomplete`](examples/walmart-autocomplete) | Walmart Autocomplete API | 1 | `query=coffee` |
+| [`/walmart/search`](examples/walmart-search) | Walmart Product Search API | 1 | `query=coffee maker` |
+| [`/youtube/channel`](examples/youtube-channel) | YouTube Channel API | 1 | `channel_id=@MrBeast` |
+| [`/youtube/channel/banner`](examples/youtube-channel-banner) | YouTube Channel Banner API | 1 | `channel_id=@mkbhd` |
+| [`/youtube/comments`](examples/youtube-comments) | YouTube Comments API | 1 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
+| [`/youtube/resolve`](examples/youtube-resolve) | YouTube Channel ID API | 1 | `handle=@mkbhd` |
+| [`/youtube/transcript`](examples/youtube-transcript) | YouTube Transcript API | 1 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
+| [`/youtube/video`](examples/youtube-video) | YouTube Tags API | 1 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
+<!-- endpoints:end -->
+
+## Good to know
+
+- **Check `success`.** Every example does. A failed request returns `success: false`, a `code` such as `RATE_LIMITED` or `INVALID_API_KEY`, and a `message`.
+- **Rate limits depend on your plan.** The free plan allows 10 requests a minute.
+- **Keep the key out of code.** The examples read it from `SCRAPINGRABBIT_API_KEY`. Do not commit it.
+- **Sample inputs are public examples** such as `nasa` or `example.com`. Replace them with your own.
+
+## Keep it current
+
+```bash
+node scripts/generate.mjs
+```
+
+This downloads the OpenAPI file and rewrites `examples/` and the table above. Do not edit the example files by hand, because the next run replaces them.
+
+## License
+
+MIT
