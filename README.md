@@ -61,6 +61,7 @@ A call costs the credits listed below, and only when it returns data. A failed c
 - **Check `success`.** Every example does. A failed request returns `success: false`, a `code` such as `RATE_LIMITED` or `INVALID_API_KEY`, and a `message`.
 - **Rate limits depend on your plan.** The free plan allows 10 requests a minute.
 - **Keep the key out of code.** The examples read it from `SCRAPINGRABBIT_API_KEY`. Do not commit it.
+- **Google Trends can fail.** Last checked 2026-12-03, `google-trends` returned `UPSTREAM_ERROR` because Google was not answering. A call like that is not charged, and the example is correct.
 - **Sample inputs are public examples** such as `nasa` or `example.com`. Replace them with your own.
 
 ## Keep it current
