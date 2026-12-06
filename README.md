@@ -26,7 +26,9 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/account/credits`](examples/account-credits) | Credit balance | free | none |
 | [`/amazon/autocomplete`](examples/amazon-autocomplete) | Amazon Autocomplete API | 1 | `query=wireless mouse` |
 | [`/amazon/bestsellers`](examples/amazon-bestsellers) | Amazon Best Sellers API | 1 | `category_id=electronics` |
+| [`/amazon/offers`](examples/amazon-offers) | Amazon Offers API | 1 | `asin=0735211299` |
 | [`/amazon/search`](examples/amazon-search) | Amazon Product Search API | 1 | `query=wireless mouse` |
+| [`/apple/product`](examples/apple-product) | App Store App API | 1 | `product_id=534220544` |
 | [`/apple/reviews`](examples/apple-reviews) | App Store Reviews API | 1 | `product_id=1232780281` |
 | [`/apple/search`](examples/apple-search) | App Store Search API | 1 | `query=notion` |
 | [`/email/verify`](examples/email-verify) | Email Verification API | 1 | `email=hello@example.com` |
@@ -62,13 +64,29 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/tiktok/username/check`](examples/tiktok-username-check) | TikTok Username Availability API | 5 | `username=zachking` |
 | [`/twitter/transcript`](examples/twitter-transcript) | X Video Transcript API | 5 | `url=https://x.com/NASA/status/2119833829389041896` |
 | [`/walmart/autocomplete`](examples/walmart-autocomplete) | Walmart Autocomplete API | 1 | `query=coffee` |
+| [`/walmart/product`](examples/walmart-product) | Walmart Product API | 1 | `url=https://www.walmart.com/ip/15840257186` |
+| [`/walmart/reviews`](examples/walmart-reviews) | Walmart Reviews API | 1 | `url=https://www.walmart.com/reviews/product/15840257186` |
 | [`/walmart/search`](examples/walmart-search) | Walmart Product Search API | 1 | `query=coffee maker` |
 | [`/youtube/channel`](examples/youtube-channel) | YouTube Channel API | 1 | `channel_id=@MrBeast` |
 | [`/youtube/channel/banner`](examples/youtube-channel-banner) | YouTube Channel Banner API | 1 | `channel_id=@mkbhd` |
+| [`/youtube/channel/playlists`](examples/youtube-channel-playlists) | YouTube Channel Playlists API | 1 | `channel_id=@mkbhd` |
+| [`/youtube/channel/posts`](examples/youtube-channel-posts) | YouTube Channel Posts API | 1 | `channel_id=@MrBeast` |
+| [`/youtube/channel/search`](examples/youtube-channel-search) | YouTube Channel Search API | 1 | `channel_id=@MrBeast` |
+| [`/youtube/channel/videos`](examples/youtube-channel-videos) | YouTube Channel Videos API | 1 | `channel_id=@MrBeast` |
 | [`/youtube/comments`](examples/youtube-comments) | YouTube Comments API | 1 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
+| [`/youtube/comments/replies`](examples/youtube-comments-replies) | YouTube Comment Replies API | 1 | `token=Eg0SC2RRdzR3OVdnWGNRGAYygwEaUBIaVWd5YUVFNFJLM0xtRTA2RmVKcDRBYUFCQWciAggAKhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cyC2RRdzR3OVdnWGNRQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3lhRUU0UkszTG1FMDZGZUpwNEFhQUJBZw%3D%3D` |
+| [`/youtube/frames`](examples/youtube-frames) | YouTube Video Frames API | 1 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
+| [`/youtube/hashtag`](examples/youtube-hashtag) | YouTube Hashtag API | 1 | `tag=cooking` |
+| [`/youtube/post`](examples/youtube-post) | YouTube Community Post API | 1 | `url=https://www.youtube.com/post/UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC` |
 | [`/youtube/resolve`](examples/youtube-resolve) | YouTube Channel ID API | 1 | `handle=@mkbhd` |
+| [`/youtube/search`](examples/youtube-search) | YouTube Search API | 1 | `query=nodejs tutorial` |
+| [`/youtube/search/suggestions`](examples/youtube-search-suggestions) | YouTube Search Suggestions API | 1 | `query=minecraft` |
+| [`/youtube/shorts/trending`](examples/youtube-shorts-trending) | YouTube Trending Shorts API | 1 | none |
 | [`/youtube/transcript`](examples/youtube-transcript) | YouTube Transcript API | 1 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
+| [`/youtube/transcript/languages`](examples/youtube-transcript-languages) | YouTube Transcript Languages API | 1 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
 | [`/youtube/video`](examples/youtube-video) | YouTube Tags API | 1 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
+| [`/youtube/video/dislikes`](examples/youtube-video-dislikes) | YouTube Dislikes API | 1 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
+| [`/youtube/video/sponsors`](examples/youtube-video-sponsors) | YouTube Video Sponsors API | 1 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
 <!-- endpoints:end -->
 
 ## Good to know
