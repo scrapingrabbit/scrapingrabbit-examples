@@ -30,10 +30,25 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/apple/reviews`](examples/apple-reviews) | App Store Reviews API | 1 | `product_id=1232780281` |
 | [`/apple/search`](examples/apple-search) | App Store Search API | 1 | `query=notion` |
 | [`/email/verify`](examples/email-verify) | Email Verification API | 1 | `email=hello@example.com` |
+| [`/google/ads-transparency/ads`](examples/google-ads-transparency-ads) | Google Ads Transparency Ads API | 5 | `domain=nike.com` |
+| [`/google/ads-transparency/advertisers`](examples/google-ads-transparency-advertisers) | Google Ads Transparency Advertisers API | 5 | `query=nike` |
 | [`/google/autocomplete`](examples/google-autocomplete) | Google Autocomplete API | 1 | `query=youtube transcript` |
+| [`/google/finance`](examples/google-finance) | Google Finance API | 5 | `ticker=AAPL:NASDAQ` |
+| [`/google/flights`](examples/google-flights) | Google Flights API | 5 | `departure_id=JFK`, `arrival_id=LAX`, `outbound_date=2027-06-15` |
+| [`/google/hotels`](examples/google-hotels) | Google Hotels API | 5 | `query=Paris`, `check_in_date=2027-06-15`, `check_out_date=2027-06-22` |
 | [`/google/maps`](examples/google-maps) | Google Maps Search API | 5 | `query=coffee in austin tx` |
+| [`/google/maps/photos`](examples/google-maps-photos) | Google Maps Photos API | 5 | `data_id=0x89c259a61c75684f:0x79d31adb123348d2` |
+| [`/google/maps/place`](examples/google-maps-place) | Google Maps Place API | 5 | `query=Blue Bottle Coffee Hayes Valley San Francisco` |
+| [`/google/maps/reviews`](examples/google-maps-reviews) | Google Maps Reviews API | 5 | `data_id=0x89c259a61c75684f:0x79d31adb123348d2` |
 | [`/google/news`](examples/google-news) | Google News API | 5 | `query=openai` |
+| [`/google/patents`](examples/google-patents) | Google Patents Search API | 5 | `query=drone delivery` |
+| [`/google/patents/details`](examples/google-patents-details) | Google Patent Details API | 5 | `patent_id=US10000000B2` |
+| [`/google/play/app`](examples/google-play-app) | Google Play App API | 5 | `app_id=com.whatsapp` |
+| [`/google/play/reviews`](examples/google-play-reviews) | Google Play Reviews API | 5 | `app_id=com.whatsapp` |
+| [`/google/play/search`](examples/google-play-search) | Google Play Search API | 5 | `query=notes` |
+| [`/google/scholar/author`](examples/google-scholar-author) | Google Scholar Author API | 5 | `author_id=JicYPdAAAAAJ` |
 | [`/google/trends`](examples/google-trends) | Google Trends API | 5 | `query=chatgpt` |
+| [`/google/trends/autocomplete`](examples/google-trends-autocomplete) | Google Trends Autocomplete API | 5 | `query=openai` |
 | [`/instagram/highlights`](examples/instagram-highlights) | Instagram Highlights API | 5 | `username=nasa` |
 | [`/instagram/profile`](examples/instagram-profile) | Instagram Profile API | 5 | `username=nasa` |
 | [`/instagram/username/check`](examples/instagram-username-check) | Instagram Username Availability API | 5 | `username=nasa` |
