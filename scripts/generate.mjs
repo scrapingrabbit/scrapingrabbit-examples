@@ -5,6 +5,8 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { exampleParams, requestTimeoutSeconds } from "./params.mjs";
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SPEC_URL = "https://scrapingrabbit.com/openapi.json";
 
@@ -15,17 +17,6 @@ const base = spec.servers[0].url;
 
 /** "/youtube/channel/banner" becomes "youtube-channel-banner". */
 const slugOf = (path) => path.replace(/^\//, "").replace(/\//g, "-");
-
-/** Required parameters get their documented example. Optional ones are left out. */
-function requiredParams(operation) {
-  return (operation.parameters ?? [])
-    .filter((p) => p.required)
-    .map((p) => {
-      const value = p.example ?? p.schema?.example;
-      if (value === undefined) throw new Error(`no example value for required parameter ${p.name}`);
-      return [p.name, String(value)];
-    });
-}
 
 const urlFor = (path, params) => {
   const query = new URLSearchParams(params).toString();
@@ -58,7 +49,7 @@ console.log(JSON.stringify(body.data, null, 2));
 `;
 }
 
-function pythonExample(path, params) {
+function pythonExample(path, params, timeout) {
   return `# Needs the requests package and SCRAPINGRABBIT_API_KEY in the environment.
 import json
 import os
@@ -70,7 +61,7 @@ res = requests.get(
     "${base}${path}",
     params=${JSON.stringify(Object.fromEntries(params))},
     headers={"x-api-key": os.environ["SCRAPINGRABBIT_API_KEY"]},
-    timeout=60,
+    timeout=${timeout},
 )
 body = res.json()
 
@@ -89,13 +80,13 @@ const endpoints = Object.entries(spec.paths)
 await rm(join(root, "examples"), { recursive: true, force: true });
 const rows = [];
 for (const { path, operation } of endpoints) {
-  const params = requiredParams(operation);
+  const params = exampleParams(operation);
   const slug = slugOf(path);
   const dir = join(root, "examples", slug);
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, "curl.sh"), curlExample(path, params), { mode: 0o755 });
   await writeFile(join(dir, "example.mjs"), nodeExample(path, params));
-  await writeFile(join(dir, "example.py"), pythonExample(path, params));
+  await writeFile(join(dir, "example.py"), pythonExample(path, params, requestTimeoutSeconds(operation)));
   const credits = operation["x-credits"];
   const sample = params.map(([k, v]) => `\`${k}=${v}\``).join(", ") || "none";
   rows.push(`| [\`${path}\`](examples/${slug}) | ${operation.summary} | ${credits === 0 ? "free" : credits} | ${sample} |`);
