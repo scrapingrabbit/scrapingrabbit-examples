@@ -27,30 +27,30 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/amazon/autocomplete`](examples/amazon-autocomplete) | Amazon Autocomplete API | 10 | `query=wireless mouse` |
 | [`/amazon/bestsellers`](examples/amazon-bestsellers) | Amazon Best Sellers API | 10 | `category_id=electronics` |
 | [`/amazon/offers`](examples/amazon-offers) | Amazon Offers API | 10 | `asin=0735211299` |
-| [`/amazon/search`](examples/amazon-search) | Amazon Product Search API | 50 | `query=wireless mouse` |
+| [`/amazon/search`](examples/amazon-search) | Amazon Product Search API | 20 | `query=wireless mouse` |
 | [`/apple/product`](examples/apple-product) | App Store App API | 10 | `product_id=534220544` |
 | [`/apple/reviews`](examples/apple-reviews) | App Store Reviews API | 10 | `product_id=1232780281` |
 | [`/apple/search`](examples/apple-search) | App Store Search API | 10 | `query=notion` |
 | [`/email/verify`](examples/email-verify) | Email Verification API | 10 | `email=hello@example.com` |
-| [`/google/ads-transparency/ads`](examples/google-ads-transparency-ads) | Google Ads Transparency Ads API | 50 | `domain=nike.com` |
-| [`/google/ads-transparency/advertisers`](examples/google-ads-transparency-advertisers) | Google Ads Transparency Advertisers API | 50 | `query=nike` |
+| [`/google/ads-transparency/ads`](examples/google-ads-transparency-ads) | Google Ads Transparency Ads API | 10 | `domain=nike.com` |
+| [`/google/ads-transparency/advertisers`](examples/google-ads-transparency-advertisers) | Google Ads Transparency Advertisers API | 10 | `query=nike` |
 | [`/google/autocomplete`](examples/google-autocomplete) | Google Autocomplete API | 10 | `query=youtube transcript` |
-| [`/google/finance`](examples/google-finance) | Google Finance API | 50 | `ticker=AAPL:NASDAQ` |
-| [`/google/flights`](examples/google-flights) | Google Flights API | 50 | `departure_id=JFK`, `arrival_id=LAX`, `outbound_date=2027-06-15` |
-| [`/google/hotels`](examples/google-hotels) | Google Hotels API | 50 | `query=Paris`, `check_in_date=2027-06-15`, `check_out_date=2027-06-22` |
-| [`/google/maps`](examples/google-maps) | Google Maps Search API | 50 | `query=coffee in austin tx` |
-| [`/google/maps/photos`](examples/google-maps-photos) | Google Maps Photos API | 50 | `data_id=0x89c259a61c75684f:0x79d31adb123348d2` |
-| [`/google/maps/place`](examples/google-maps-place) | Google Maps Place API | 50 | `query=Blue Bottle Coffee Hayes Valley San Francisco` |
-| [`/google/maps/reviews`](examples/google-maps-reviews) | Google Maps Reviews API | 50 | `data_id=0x89c259a61c75684f:0x79d31adb123348d2` |
-| [`/google/news`](examples/google-news) | Google News API | 50 | `query=openai` |
-| [`/google/patents`](examples/google-patents) | Google Patents Search API | 50 | `query=drone delivery` |
-| [`/google/patents/details`](examples/google-patents-details) | Google Patent Details API | 50 | `patent_id=US10000000B2` |
-| [`/google/play/app`](examples/google-play-app) | Google Play App API | 50 | `app_id=com.whatsapp` |
-| [`/google/play/reviews`](examples/google-play-reviews) | Google Play Reviews API | 50 | `app_id=com.whatsapp` |
-| [`/google/play/search`](examples/google-play-search) | Google Play Search API | 50 | `query=notes` |
-| [`/google/scholar/author`](examples/google-scholar-author) | Google Scholar Author API | 50 | `author_id=JicYPdAAAAAJ` |
-| [`/google/trends`](examples/google-trends) | Google Trends API | 50 | `query=chatgpt` |
-| [`/google/trends/autocomplete`](examples/google-trends-autocomplete) | Google Trends Autocomplete API | 50 | `query=openai` |
+| [`/google/finance`](examples/google-finance) | Google Finance API | 20 | `ticker=AAPL:NASDAQ` |
+| [`/google/flights`](examples/google-flights) | Google Flights API | 20 | `departure_id=JFK`, `arrival_id=LAX`, `outbound_date=2027-06-15` |
+| [`/google/hotels`](examples/google-hotels) | Google Hotels API | 20 | `query=Paris`, `check_in_date=2027-06-15`, `check_out_date=2027-06-22` |
+| [`/google/maps`](examples/google-maps) | Google Maps Search API | 10 | `query=coffee in austin tx` |
+| [`/google/maps/photos`](examples/google-maps-photos) | Google Maps Photos API | 10 | `data_id=0x89c259a61c75684f:0x79d31adb123348d2` |
+| [`/google/maps/place`](examples/google-maps-place) | Google Maps Place API | 10 | `query=Blue Bottle Coffee Hayes Valley San Francisco` |
+| [`/google/maps/reviews`](examples/google-maps-reviews) | Google Maps Reviews API | 10 | `data_id=0x89c259a61c75684f:0x79d31adb123348d2` |
+| [`/google/news`](examples/google-news) | Google News API | 10 | `query=openai` |
+| [`/google/patents`](examples/google-patents) | Google Patents Search API | 10 | `query=drone delivery` |
+| [`/google/patents/details`](examples/google-patents-details) | Google Patent Details API | 10 | `patent_id=US10000000B2` |
+| [`/google/play/app`](examples/google-play-app) | Google Play App API | 20 | `app_id=com.whatsapp` |
+| [`/google/play/reviews`](examples/google-play-reviews) | Google Play Reviews API | 10 | `app_id=com.whatsapp` |
+| [`/google/play/search`](examples/google-play-search) | Google Play Search API | 20 | `query=notes` |
+| [`/google/scholar/author`](examples/google-scholar-author) | Google Scholar Author API | 10 | `author_id=JicYPdAAAAAJ` |
+| [`/google/trends`](examples/google-trends) | Google Trends API | 10 | `query=chatgpt` |
+| [`/google/trends/autocomplete`](examples/google-trends-autocomplete) | Google Trends Autocomplete API | 10 | `query=openai` |
 | [`/instagram/highlights`](examples/instagram-highlights) | Instagram Highlights API | 50 | `username=nasa` |
 | [`/instagram/profile`](examples/instagram-profile) | Instagram Profile API | 50 | `username=nasa` |
 | [`/instagram/username/check`](examples/instagram-username-check) | Instagram Username Availability API | 50 | `username=nasa` |
