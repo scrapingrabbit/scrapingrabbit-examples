@@ -9,7 +9,7 @@ res = requests.get(
     "https://api.scrapingrabbit.com/v1/amazon/bestsellers",
     params={"category_id":"electronics"},
     headers={"x-api-key": os.environ["SCRAPINGRABBIT_API_KEY"]},
-    timeout=60,
+    timeout=90,
 )
 body = res.json()
 

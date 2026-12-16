@@ -24,19 +24,44 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | Endpoint | What it does | Credits | Sample input |
 | --- | --- | --- | --- |
 | [`/account/credits`](examples/account-credits) | Credit balance | free | none |
+| [`/airbnb/listing`](examples/airbnb-listing) | Airbnb Listing API | 10 | `listing_id=1117637038297971773` |
+| [`/airbnb/reviews`](examples/airbnb-reviews) | Airbnb Reviews API | 10 | `listing_id=1117637038297971773` |
+| [`/airbnb/search`](examples/airbnb-search) | Airbnb Search API | 10 | `location=Lisbon, Portugal` |
 | [`/amazon/autocomplete`](examples/amazon-autocomplete) | Amazon Autocomplete API | 10 | `query=wireless mouse` |
 | [`/amazon/bestsellers`](examples/amazon-bestsellers) | Amazon Best Sellers API | 10 | `category_id=electronics` |
 | [`/amazon/offers`](examples/amazon-offers) | Amazon Offers API | 10 | `asin=0735211299` |
+| [`/amazon/products`](examples/amazon-products) | Amazon Product API | 20 | `url=https://www.amazon.com/dp/0735211299` |
 | [`/amazon/search`](examples/amazon-search) | Amazon Product Search API | 20 | `query=wireless mouse` |
+| [`/apple-music/album`](examples/apple-music-album) | Apple Music Album API | 10 | `url=https://music.apple.com/us/album/random-access-memories/617154241` |
+| [`/apple-music/artist`](examples/apple-music-artist) | Apple Music Artist API | 10 | `url=https://music.apple.com/us/artist/daft-punk/5468295` |
+| [`/apple-music/search`](examples/apple-music-search) | Apple Music Search API | 10 | `query=daft punk` |
+| [`/apple-music/track`](examples/apple-music-track) | Apple Music Track API | 10 | `url=https://music.apple.com/us/album/get-lucky-feat-pharrell-williams-nile-rodgers/617154241?i=617154366` |
 | [`/apple/product`](examples/apple-product) | App Store App API | 10 | `product_id=534220544` |
 | [`/apple/reviews`](examples/apple-reviews) | App Store Reviews API | 10 | `product_id=1232780281` |
 | [`/apple/search`](examples/apple-search) | App Store Search API | 10 | `query=notion` |
+| [`/autoscout24/listing`](examples/autoscout24-listing) | AutoScout24 Listing API | 10 | `url=https://www.autoscout24.com/offers/bmw-320-3-serie-320d-efficientdynamics-leder-cruise-diesel-grey-cat_ma13mo1641-00e2e3c5-c461-4a3e-afad-1c354b41f44f` |
+| [`/autoscout24/search`](examples/autoscout24-search) | AutoScout24 Search API | 10 | `make=bmw` |
+| [`/bluesky/post`](examples/bluesky-post) | Bluesky Post API | 10 | `url=https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l` |
+| [`/bluesky/posts`](examples/bluesky-posts) | Bluesky Posts API | 10 | `handle=bsky.app` |
+| [`/bluesky/profile`](examples/bluesky-profile) | Bluesky Profile API | 10 | `handle=bsky.app` |
+| [`/cosmos/collection`](examples/cosmos-collection) | Cosmos Collection API | 10 | `url=https://www.cosmos.so/cosmos/gift-selects` |
+| [`/cosmos/collection-posts`](examples/cosmos-collection-posts) | Cosmos Collection Posts API | 10 | `url=https://www.cosmos.so/cosmos/gift-selects` |
+| [`/cosmos/post`](examples/cosmos-post) | Cosmos Post API | 10 | `url=https://www.cosmos.so/e/2025505025` |
+| [`/cosmos/profile`](examples/cosmos-profile) | Cosmos Profile API | 10 | `handle=cosmos` |
+| [`/cosmos/search`](examples/cosmos-search) | Cosmos Search API | 10 | `query=architecture` |
+| [`/cosmos/user-collections`](examples/cosmos-user-collections) | Cosmos User Collections API | 10 | `handle=cosmos` |
+| [`/cosmos/user-posts`](examples/cosmos-user-posts) | Cosmos User Posts API | 10 | `handle=cosmos` |
 | [`/email/verify`](examples/email-verify) | Email Verification API | 10 | `email=hello@example.com` |
+| [`/github/contributions`](examples/github-contributions) | GitHub Contributions API | 10 | `username=torvalds` |
+| [`/github/trending`](examples/github-trending) | GitHub Trending Repositories API | 10 | none |
+| [`/github/trending/developers`](examples/github-trending-developers) | GitHub Trending Developers API | 10 | none |
+| [`/google/ads-transparency/ad`](examples/google-ads-transparency-ad) | Google Ads Transparency Ad API | 10 | `advertiser_id=AR16735076323512287233`, `creative_id=CR08484288644310368257` |
 | [`/google/ads-transparency/ads`](examples/google-ads-transparency-ads) | Google Ads Transparency Ads API | 10 | `domain=nike.com` |
 | [`/google/ads-transparency/advertisers`](examples/google-ads-transparency-advertisers) | Google Ads Transparency Advertisers API | 10 | `query=nike` |
 | [`/google/autocomplete`](examples/google-autocomplete) | Google Autocomplete API | 10 | `query=youtube transcript` |
 | [`/google/finance`](examples/google-finance) | Google Finance API | 20 | `ticker=AAPL:NASDAQ` |
 | [`/google/flights`](examples/google-flights) | Google Flights API | 20 | `departure_id=JFK`, `arrival_id=LAX`, `outbound_date=2027-06-15` |
+| [`/google/goto`](examples/google-goto) | Google Link Resolver API | 10 | `url=https://www.google.com/url?q=https://example.com/` |
 | [`/google/hotels`](examples/google-hotels) | Google Hotels API | 20 | `query=Paris`, `check_in_date=2027-06-15`, `check_out_date=2027-06-22` |
 | [`/google/maps`](examples/google-maps) | Google Maps Search API | 10 | `query=coffee in austin tx` |
 | [`/google/maps/photos`](examples/google-maps-photos) | Google Maps Photos API | 10 | `data_id=0x89c259a61c75684f:0x79d31adb123348d2` |
@@ -49,24 +74,78 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/google/play/reviews`](examples/google-play-reviews) | Google Play Reviews API | 10 | `app_id=com.whatsapp` |
 | [`/google/play/search`](examples/google-play-search) | Google Play Search API | 20 | `query=notes` |
 | [`/google/scholar/author`](examples/google-scholar-author) | Google Scholar Author API | 10 | `author_id=JicYPdAAAAAJ` |
+| [`/google/search/light`](examples/google-search-light) | Google Search Light API | 25 | `query=running shoes` |
 | [`/google/trends`](examples/google-trends) | Google Trends API | 10 | `query=chatgpt` |
 | [`/google/trends/autocomplete`](examples/google-trends-autocomplete) | Google Trends Autocomplete API | 10 | `query=openai` |
+| [`/homedepot/product`](examples/homedepot-product) | Home Depot Product API | 10 | `id=325479354` |
+| [`/homedepot/search`](examples/homedepot-search) | Home Depot Search API | 10 | `query=cordless drill` |
+| [`/idealista/search`](examples/idealista-search) | Idealista Search API | 10 | `location=madrid-madrid` |
 | [`/instagram/highlights`](examples/instagram-highlights) | Instagram Highlights API | 50 | `username=nasa` |
 | [`/instagram/profile`](examples/instagram-profile) | Instagram Profile API | 50 | `username=nasa` |
 | [`/instagram/username/check`](examples/instagram-username-check) | Instagram Username Availability API | 50 | `username=nasa` |
+| [`/kleinanzeigen/search`](examples/kleinanzeigen-search) | Kleinanzeigen Search API | 10 | `query=iphone` |
+| [`/kwai/post`](examples/kwai-post) | Kwai Post API | 10 | `url=https://www.kwai.com/@dicademeikefacil/video/5201807681780046313` |
+| [`/kwai/posts`](examples/kwai-posts) | Kwai Posts API | 10 | `username=dicademeikefacil` |
+| [`/kwai/profile`](examples/kwai-profile) | Kwai Profile API | 10 | `username=dicademeikefacil` |
+| [`/linkinbio`](examples/linkinbio) | Link in Bio API | 10 | `url=https://linktr.ee/selenagomez` |
+| [`/olx/offer`](examples/olx-offer) | OLX Offer API | 10 | `id=1115083548` |
+| [`/olx/search`](examples/olx-search) | OLX Search API | 10 | `query=iphone` |
+| [`/pinterest/board`](examples/pinterest-board) | Pinterest Board API | 10 | `url=https://www.pinterest.com/pinterest/trending-fashion-gifts-on-sale/` |
+| [`/pinterest/boards`](examples/pinterest-boards) | Pinterest Boards API | 10 | `username=pinterest` |
+| [`/pinterest/pin`](examples/pinterest-pin) | Pinterest Pin API | 10 | `url=https://www.pinterest.com/pin/99360735500167749/` |
+| [`/pinterest/profile`](examples/pinterest-profile) | Pinterest Profile API | 10 | `username=pinterest` |
+| [`/pinterest/search`](examples/pinterest-search) | Pinterest Search API | 10 | `query=cats` |
+| [`/pinterest/topic`](examples/pinterest-topic) | Pinterest Topic API | 10 | `url=https://www.pinterest.com/ideas/cats/925056443165/` |
+| [`/pinterest/user-pins`](examples/pinterest-user-pins) | Pinterest User Pins API | 10 | `username=pinterest` |
+| [`/rumble/channel`](examples/rumble-channel) | Rumble Channel API | 10 | `url=https://rumble.com/c/BenShapiro` |
+| [`/rumble/video`](examples/rumble-video) | Rumble Video API | 10 | `url=https://rumble.com/v7jflpq-never-bet-against-america-warren-buffetts-final-lesson.html` |
+| [`/scholar/papers/author`](examples/scholar-papers-author) | Researcher Profile API | 10 | `id=A5103024730` |
+| [`/scholar/papers/author/search`](examples/scholar-papers-author-search) | Researcher Search API | 10 | `query=geoffrey hinton` |
+| [`/scholar/papers/paper`](examples/scholar-papers-paper) | Research Paper Details API | 10 | `id=W2626778328` |
+| [`/scholar/papers/search`](examples/scholar-papers-search) | Research Paper Search API | 10 | `query=graph neural networks` |
 | [`/seo/domain-age`](examples/seo-domain-age) | Domain Age API | 10 | `domain=example.com` |
 | [`/seo/domain-authority`](examples/seo-domain-authority) | Domain Authority API | 10 | `domain=example.com` |
 | [`/seo/website-traffic`](examples/seo-website-traffic) | Website Traffic API | 10 | `domain=github.com` |
 | [`/snapchat/profile`](examples/snapchat-profile) | Snapchat Profile API | 50 | `username=kyliejenner` |
+| [`/snapchat/spotlight`](examples/snapchat-spotlight) | Snapchat Spotlight API | 10 | `url=https://www.snapchat.com/@djkhaled305/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA` |
+| [`/snapchat/spotlight/comments`](examples/snapchat-spotlight-comments) | Snapchat Spotlight Comments API | 10 | `url=https://www.snapchat.com/@djkhaled305/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA` |
+| [`/social-profiles/emails`](examples/social-profiles-emails) | Creator Emails API | 10 | `platform=instagram`, `handle=natgeo` |
+| [`/soundcloud/artist`](examples/soundcloud-artist) | SoundCloud Artist API | 10 | `url=https://soundcloud.com/flume` |
+| [`/soundcloud/track`](examples/soundcloud-track) | SoundCloud Track API | 10 | `url=https://soundcloud.com/flume/never-be-like-you` |
+| [`/soundcloud/tracks`](examples/soundcloud-tracks) | SoundCloud Tracks API | 10 | `url=https://soundcloud.com/flume` |
+| [`/spotify/album`](examples/spotify-album) | Spotify Album API | 10 | `url=https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy` |
+| [`/spotify/artist`](examples/spotify-artist) | Spotify Artist API | 10 | `url=https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02` |
+| [`/spotify/episodes`](examples/spotify-episodes) | Spotify Episodes API | 10 | `url=https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk` |
+| [`/spotify/playlist`](examples/spotify-playlist) | Spotify Playlist API | 10 | `url=https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M` |
+| [`/spotify/podcast`](examples/spotify-podcast) | Spotify Podcast API | 10 | `url=https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk` |
+| [`/spotify/search`](examples/spotify-search) | Spotify Search API | 10 | `query=daft punk` |
+| [`/spotify/track`](examples/spotify-track) | Spotify Track API | 10 | `url=https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT` |
+| [`/telegram/channel`](examples/telegram-channel) | Telegram Channel API | 10 | `channel=durov` |
+| [`/telegram/post`](examples/telegram-post) | Telegram Post API | 10 | `url=https://t.me/durov/400` |
+| [`/telegram/posts`](examples/telegram-posts) | Telegram Posts API | 10 | `channel=durov` |
 | [`/tiktok/engagement`](examples/tiktok-engagement) | TikTok Engagement Rate API | 50 | `username=zachking` |
 | [`/tiktok/profile`](examples/tiktok-profile) | TikTok Profile API | 50 | `username=zachking` |
 | [`/tiktok/transcript`](examples/tiktok-transcript) | TikTok Transcript API | 50 | `url=https://www.tiktok.com/@mrbeast/video/7697653789007908126` |
 | [`/tiktok/username/check`](examples/tiktok-username-check) | TikTok Username Availability API | 50 | `username=zachking` |
+| [`/twitch/channel`](examples/twitch-channel) | Twitch Channel API | 10 | `username=shroud` |
+| [`/twitch/clip`](examples/twitch-clip) | Twitch Clip API | 10 | `url=https://clips.twitch.tv/WiseOpenCocoaPipeHype-OoAo5bIKBpP69TMP` |
+| [`/twitch/schedule`](examples/twitch-schedule) | Twitch Schedule API | 10 | `username=shroud` |
+| [`/twitch/videos`](examples/twitch-videos) | Twitch Videos API | 10 | `username=shroud` |
+| [`/twitter/profile`](examples/twitter-profile) | X (Twitter) Profile API | 10 | `username=NASA` |
 | [`/twitter/transcript`](examples/twitter-transcript) | X Video Transcript API | 50 | `url=https://x.com/NASA/status/2119833829389041896` |
+| [`/twitter/tweet`](examples/twitter-tweet) | X (Twitter) Post API | 10 | `url=https://x.com/SpaceX/status/2131794819584491979` |
+| [`/twitter/tweets`](examples/twitter-tweets) | X (Twitter) Posts API | 10 | `username=NASA` |
 | [`/walmart/autocomplete`](examples/walmart-autocomplete) | Walmart Autocomplete API | 10 | `query=coffee` |
 | [`/walmart/product`](examples/walmart-product) | Walmart Product API | 10 | `url=https://www.walmart.com/ip/15840257186` |
 | [`/walmart/reviews`](examples/walmart-reviews) | Walmart Reviews API | 10 | `url=https://www.walmart.com/reviews/product/15840257186` |
 | [`/walmart/search`](examples/walmart-search) | Walmart Product Search API | 10 | `query=coffee maker` |
+| [`/weibo/comments`](examples/weibo-comments) | Weibo Comments API | 10 | `id=5375068964397170` |
+| [`/weibo/post`](examples/weibo-post) | Weibo Post API | 10 | `id=5375068964397170` |
+| [`/weibo/profile`](examples/weibo-profile) | Weibo Profile API | 10 | `uid=2803301701` |
+| [`/weibo/trending`](examples/weibo-trending) | Weibo Trending API | 10 | none |
+| [`/yahoo-finance/chart`](examples/yahoo-finance-chart) | Yahoo Finance Chart API | 10 | `symbol=AAPL` |
+| [`/yahoo-finance/quote`](examples/yahoo-finance-quote) | Yahoo Finance Quote API | 10 | `symbols=AAPL,MSFT` |
+| [`/yahoo-finance/search`](examples/yahoo-finance-search) | Yahoo Finance Search API | 10 | `query=apple` |
 | [`/youtube/channel`](examples/youtube-channel) | YouTube Channel API | 10 | `channel_id=@MrBeast` |
 | [`/youtube/channel/banner`](examples/youtube-channel-banner) | YouTube Channel Banner API | 10 | `channel_id=@mkbhd` |
 | [`/youtube/channel/playlists`](examples/youtube-channel-playlists) | YouTube Channel Playlists API | 10 | `channel_id=@mkbhd` |
@@ -77,10 +156,11 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/youtube/comments/replies`](examples/youtube-comments-replies) | YouTube Comment Replies API | 10 | `token=Eg0SC2RRdzR3OVdnWGNRGAYygwEaUBIaVWd5YUVFNFJLM0xtRTA2RmVKcDRBYUFCQWciAggAKhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cyC2RRdzR3OVdnWGNRQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3lhRUU0UkszTG1FMDZGZUpwNEFhQUJBZw%3D%3D` |
 | [`/youtube/frames`](examples/youtube-frames) | YouTube Video Frames API | 10 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
 | [`/youtube/hashtag`](examples/youtube-hashtag) | YouTube Hashtag API | 10 | `tag=cooking` |
+| [`/youtube/playlist`](examples/youtube-playlist) | YouTube Playlist API | 10 | `playlist_id=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI` |
 | [`/youtube/post`](examples/youtube-post) | YouTube Community Post API | 10 | `url=https://www.youtube.com/post/UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC` |
 | [`/youtube/resolve`](examples/youtube-resolve) | YouTube Channel ID API | 10 | `handle=@mkbhd` |
 | [`/youtube/search`](examples/youtube-search) | YouTube Search API | 10 | `query=nodejs tutorial` |
-| [`/youtube/search/suggestions`](examples/youtube-search-suggestions) | YouTube Search Suggestions API | 10 | `query=minecraft` |
+| [`/youtube/search/suggestions`](examples/youtube-search-suggestions) | YouTube Search Suggestions API | 10 | `query=python` |
 | [`/youtube/shorts/trending`](examples/youtube-shorts-trending) | YouTube Trending Shorts API | 10 | none |
 | [`/youtube/transcript`](examples/youtube-transcript) | YouTube Transcript API | 10 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
 | [`/youtube/transcript/languages`](examples/youtube-transcript-languages) | YouTube Transcript Languages API | 10 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
