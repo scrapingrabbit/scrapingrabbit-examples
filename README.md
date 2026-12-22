@@ -52,6 +52,7 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/cosmos/user-collections`](examples/cosmos-user-collections) | Cosmos User Collections API | 10 | `handle=cosmos` |
 | [`/cosmos/user-posts`](examples/cosmos-user-posts) | Cosmos User Posts API | 10 | `handle=cosmos` |
 | [`/email/verify`](examples/email-verify) | Email Verification API | 10 | `email=hello@example.com` |
+| [`/forexfactory/calendar`](examples/forexfactory-calendar) | Forex Factory Calendar API | 10 | none |
 | [`/github/contributions`](examples/github-contributions) | GitHub Contributions API | 10 | `username=torvalds` |
 | [`/github/trending`](examples/github-trending) | GitHub Trending Repositories API | 10 | none |
 | [`/github/trending/developers`](examples/github-trending-developers) | GitHub Trending Developers API | 10 | none |
@@ -80,9 +81,11 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/homedepot/product`](examples/homedepot-product) | Home Depot Product API | 10 | `id=325479354` |
 | [`/homedepot/search`](examples/homedepot-search) | Home Depot Search API | 10 | `query=cordless drill` |
 | [`/idealista/search`](examples/idealista-search) | Idealista Search API | 10 | `location=madrid-madrid` |
-| [`/instagram/highlights`](examples/instagram-highlights) | Instagram Highlights API | 50 | `username=nasa` |
-| [`/instagram/profile`](examples/instagram-profile) | Instagram Profile API | 50 | `username=nasa` |
-| [`/instagram/username/check`](examples/instagram-username-check) | Instagram Username Availability API | 50 | `username=nasa` |
+| [`/instagram/explore`](examples/instagram-explore) | Instagram Explore API | 10 | none |
+| [`/instagram/highlights`](examples/instagram-highlights) | Instagram Highlights API | 10 | `username=nasa` |
+| [`/instagram/profile`](examples/instagram-profile) | Instagram Profile API | 10 | `username=nasa` |
+| [`/instagram/username/check`](examples/instagram-username-check) | Instagram Username Availability API | 10 | `username=nasa` |
+| [`/investing/economic-calendar`](examples/investing-economic-calendar) | Investing.com Economic Calendar API | 10 | none |
 | [`/kleinanzeigen/search`](examples/kleinanzeigen-search) | Kleinanzeigen Search API | 10 | `query=iphone` |
 | [`/kwai/post`](examples/kwai-post) | Kwai Post API | 10 | `url=https://www.kwai.com/@dicademeikefacil/video/5201807681780046313` |
 | [`/kwai/posts`](examples/kwai-posts) | Kwai Posts API | 10 | `username=dicademeikefacil` |
@@ -106,7 +109,11 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/seo/domain-age`](examples/seo-domain-age) | Domain Age API | 10 | `domain=example.com` |
 | [`/seo/domain-authority`](examples/seo-domain-authority) | Domain Authority API | 10 | `domain=example.com` |
 | [`/seo/website-traffic`](examples/seo-website-traffic) | Website Traffic API | 10 | `domain=github.com` |
-| [`/snapchat/profile`](examples/snapchat-profile) | Snapchat Profile API | 50 | `username=kyliejenner` |
+| [`/shopify/store`](examples/shopify-store) | Shopify Store Details API | 10 | `store=allbirds.com` |
+| [`/shopify/store/report`](examples/shopify-store-report) | Shopify Store Report API | 20 | `store=allbirds.com` |
+| [`/similarweb/similar-sites`](examples/similarweb-similar-sites) | Similar Sites API | 10 | `domain=allbirds.com` |
+| [`/similarweb/website`](examples/similarweb-website) | SimilarWeb Website Traffic API | 10 | `domain=nytimes.com` |
+| [`/snapchat/profile`](examples/snapchat-profile) | Snapchat Profile API | 10 | `username=kyliejenner` |
 | [`/snapchat/spotlight`](examples/snapchat-spotlight) | Snapchat Spotlight API | 10 | `url=https://www.snapchat.com/@djkhaled305/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA` |
 | [`/snapchat/spotlight/comments`](examples/snapchat-spotlight-comments) | Snapchat Spotlight Comments API | 10 | `url=https://www.snapchat.com/@djkhaled305/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3d6dXhramllAaI_6wdgAaI_aMP2AAAAAA` |
 | [`/social-profiles/emails`](examples/social-profiles-emails) | Creator Emails API | 10 | `platform=instagram`, `handle=natgeo` |
@@ -123,18 +130,37 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/telegram/channel`](examples/telegram-channel) | Telegram Channel API | 10 | `channel=durov` |
 | [`/telegram/post`](examples/telegram-post) | Telegram Post API | 10 | `url=https://t.me/durov/400` |
 | [`/telegram/posts`](examples/telegram-posts) | Telegram Posts API | 10 | `channel=durov` |
-| [`/tiktok/engagement`](examples/tiktok-engagement) | TikTok Engagement Rate API | 50 | `username=zachking` |
-| [`/tiktok/profile`](examples/tiktok-profile) | TikTok Profile API | 50 | `username=zachking` |
-| [`/tiktok/transcript`](examples/tiktok-transcript) | TikTok Transcript API | 50 | `url=https://www.tiktok.com/@mrbeast/video/7697653789007908126` |
-| [`/tiktok/username/check`](examples/tiktok-username-check) | TikTok Username Availability API | 50 | `username=zachking` |
+| [`/threads/post`](examples/threads-post) | Threads Post API | 10 | `url=https://www.threads.com/@zuck/post/Dgps-VkkfXs` |
+| [`/threads/posts`](examples/threads-posts) | Threads Posts API | 10 | `username=zuck` |
+| [`/threads/profile`](examples/threads-profile) | Threads Profile API | 10 | `username=zuck` |
+| [`/threads/search`](examples/threads-search) | Threads Search API | 10 | `query=openai` |
+| [`/tiktok/ads/advertisers`](examples/tiktok-ads-advertisers) | TikTok Ad Library Advertisers API | 10 | `query=nike` |
+| [`/tiktok/ads/search`](examples/tiktok-ads-search) | TikTok Ad Library Search API | 10 | none |
+| [`/tiktok/collections`](examples/tiktok-collections) | TikTok Collections API | 10 | `username=tiktok` |
+| [`/tiktok/comments`](examples/tiktok-comments) | TikTok Comments API | 10 | `video_id=7716662698146073886` |
+| [`/tiktok/comments/replies`](examples/tiktok-comments-replies) | TikTok Comment Replies API | 10 | `video_id=7716662698146073886`, `comment_id=7716761056069354254` |
+| [`/tiktok/engagement`](examples/tiktok-engagement) | TikTok Engagement Rate API | 10 | `username=zachking` |
+| [`/tiktok/hashtag`](examples/tiktok-hashtag) | TikTok Hashtag API | 10 | `hashtag=cooking` |
+| [`/tiktok/live`](examples/tiktok-live) | TikTok LIVE API | 10 | `username=khaby.lame` |
+| [`/tiktok/playlists`](examples/tiktok-playlists) | TikTok Playlists API | 10 | `username=tiktok` |
+| [`/tiktok/profile`](examples/tiktok-profile) | TikTok Profile API | 10 | `username=zachking` |
+| [`/tiktok/profile/region`](examples/tiktok-profile-region) | TikTok Profile Region API | 10 | `username=khaby.lame` |
+| [`/tiktok/profile/videos`](examples/tiktok-profile-videos) | TikTok Profile Videos API | 10 | `username=nasa` |
+| [`/tiktok/search/suggestions`](examples/tiktok-search-suggestions) | TikTok Search Suggestions API | 10 | `query=cooking` |
+| [`/tiktok/search/users`](examples/tiktok-search-users) | TikTok User Search API | 10 | `query=nasa` |
+| [`/tiktok/transcript`](examples/tiktok-transcript) | TikTok Transcript API | 10 | `url=https://www.tiktok.com/@mrbeast/video/7697653789007908126` |
+| [`/tiktok/username/check`](examples/tiktok-username-check) | TikTok Username Availability API | 10 | `username=zachking` |
 | [`/twitch/channel`](examples/twitch-channel) | Twitch Channel API | 10 | `username=shroud` |
 | [`/twitch/clip`](examples/twitch-clip) | Twitch Clip API | 10 | `url=https://clips.twitch.tv/WiseOpenCocoaPipeHype-OoAo5bIKBpP69TMP` |
 | [`/twitch/schedule`](examples/twitch-schedule) | Twitch Schedule API | 10 | `username=shroud` |
 | [`/twitch/videos`](examples/twitch-videos) | Twitch Videos API | 10 | `username=shroud` |
 | [`/twitter/profile`](examples/twitter-profile) | X (Twitter) Profile API | 10 | `username=NASA` |
-| [`/twitter/transcript`](examples/twitter-transcript) | X Video Transcript API | 50 | `url=https://x.com/NASA/status/2119833829389041896` |
+| [`/twitter/transcript`](examples/twitter-transcript) | X Video Transcript API | 10 | `url=https://x.com/NASA/status/2119833829389041896` |
 | [`/twitter/tweet`](examples/twitter-tweet) | X (Twitter) Post API | 10 | `url=https://x.com/SpaceX/status/2131794819584491979` |
 | [`/twitter/tweets`](examples/twitter-tweets) | X (Twitter) Posts API | 10 | `username=NASA` |
+| [`/vinted/search`](examples/vinted-search) | Vinted Search API | 10 | none |
+| [`/vinted/seller`](examples/vinted-seller) | Vinted Seller API | 10 | `seller=149089468` |
+| [`/vinted/seller/items`](examples/vinted-seller-items) | Vinted Seller Items API | 10 | `seller=149089468` |
 | [`/walmart/autocomplete`](examples/walmart-autocomplete) | Walmart Autocomplete API | 10 | `query=coffee` |
 | [`/walmart/product`](examples/walmart-product) | Walmart Product API | 10 | `url=https://www.walmart.com/ip/15840257186` |
 | [`/walmart/reviews`](examples/walmart-reviews) | Walmart Reviews API | 10 | `url=https://www.walmart.com/reviews/product/15840257186` |
@@ -146,6 +172,9 @@ A call costs the credits listed below, and only when it returns data. A failed c
 | [`/yahoo-finance/chart`](examples/yahoo-finance-chart) | Yahoo Finance Chart API | 10 | `symbol=AAPL` |
 | [`/yahoo-finance/quote`](examples/yahoo-finance-quote) | Yahoo Finance Quote API | 10 | `symbols=AAPL,MSFT` |
 | [`/yahoo-finance/search`](examples/yahoo-finance-search) | Yahoo Finance Search API | 10 | `query=apple` |
+| [`/yelp/business`](examples/yelp-business) | Yelp Business API | 10 | `url=https://www.yelp.com/biz/joes-pizza-new-york-148` |
+| [`/yelp/reviews`](examples/yelp-reviews) | Yelp Reviews API | 10 | `url=https://www.yelp.com/biz/joes-pizza-new-york-148` |
+| [`/yelp/search`](examples/yelp-search) | Yelp Search API | 10 | `query=pizza`, `location=New York, NY` |
 | [`/youtube/channel`](examples/youtube-channel) | YouTube Channel API | 10 | `channel_id=@MrBeast` |
 | [`/youtube/channel/banner`](examples/youtube-channel-banner) | YouTube Channel Banner API | 10 | `channel_id=@mkbhd` |
 | [`/youtube/channel/playlists`](examples/youtube-channel-playlists) | YouTube Channel Playlists API | 10 | `channel_id=@mkbhd` |
@@ -174,7 +203,7 @@ A call costs the credits listed below, and only when it returns data. A failed c
 - **Check `success`.** Every example does. A failed request returns `success: false`, a `code` such as `RATE_LIMITED` or `INVALID_API_KEY`, and a `message`.
 - **Rate limits depend on your plan.** The free plan allows 10 requests a minute.
 - **Keep the key out of code.** The examples read it from `SCRAPINGRABBIT_API_KEY`. Do not commit it.
-- **Google Trends can fail.** Last checked 2026-12-03, `google-trends` returned `UPSTREAM_ERROR` because Google was not answering. A call like that is not charged, and the example is correct.
+- **A source can be down for a while.** You then get `UPSTREAM_ERROR` (Google Trends is the one most likely to do this). The call is not charged and the example is still correct, so try again later.
 - **Sample inputs are public examples** such as `nasa` or `example.com`. Replace them with your own.
 
 ## Keep it current
