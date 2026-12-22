@@ -182,7 +182,7 @@ A call costs the credits listed below. You pay only for successful calls. Failed
 | [`/youtube/channel/search`](examples/youtube-channel-search) | YouTube Channel Search API | 10 | `channel_id=@MrBeast` |
 | [`/youtube/channel/videos`](examples/youtube-channel-videos) | YouTube Channel Videos API | 10 | `channel_id=@MrBeast` |
 | [`/youtube/comments`](examples/youtube-comments) | YouTube Comments API | 10 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
-| [`/youtube/comments/replies`](examples/youtube-comments-replies) | YouTube Comment Replies API | 10 | `token=Eg0SC2RRdzR3OVdnWGNRGAYygwEaUBIaVWd5YUVFNFJLM0xtRTA2RmVKcDRBYUFCQWciAggAKhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cyC2RRdzR3OVdnWGNRQAFICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3lhRUU0UkszTG1FMDZGZUpwNEFhQUJBZw%3D%3D` |
+| [`/youtube/comments/replies`](examples/youtube-comments-replies) | YouTube Comment Replies API | 10 | `token=Eg0SCzBlM0dQZWExVHlnGAYygwEaUBIaVWd6SDh2bGlRU0pLSFFNR1pqeDRBYUFCQWciAggAKhhVQ1g2T1EzRGtjc2JZTkU2SDh1UVF1VkEyCzBlM0dQZWExVHlnQABICoIBAggBQi9jb21tZW50LXJlcGxpZXMtaXRlbS1VZ3pIOHZsaVFTSktIUU1HWmp4NEFhQUJBZw%3D%3D` |
 | [`/youtube/frames`](examples/youtube-frames) | YouTube Video Frames API | 10 | `url=https://www.youtube.com/watch?v=dQw4w9WgXcQ` |
 | [`/youtube/hashtag`](examples/youtube-hashtag) | YouTube Hashtag API | 10 | `tag=cooking` |
 | [`/youtube/playlist`](examples/youtube-playlist) | YouTube Playlist API | 10 | `playlist_id=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI` |
