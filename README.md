@@ -16,7 +16,7 @@ node examples/walmart-autocomplete/example.mjs        # Node 18 or newer
 python3 examples/walmart-autocomplete/example.py      # needs: pip install requests
 ```
 
-A call costs the credits listed below, and only when it returns data. A failed call is free.
+A call costs the credits listed below. You pay only for successful calls. Failed calls are free, and so is a 404 (not found). A successful call with an empty result, such as a profile without posts, is charged like any other.
 
 ## Endpoints
 
