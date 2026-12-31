@@ -18,6 +18,12 @@ python3 examples/walmart-autocomplete/example.py      # needs: pip install reque
 
 A call costs the credits listed below. You pay only for successful calls. Failed calls are free, and so is a 404 (not found). A successful call with an empty result, such as a profile without posts, is charged like any other.
 
+## Small programs
+
+Finished scripts that do one job, each in its own repository:
+
+- [google-ads-transparency-scraper](https://github.com/scrapingrabbit/google-ads-transparency-scraper): save the Google ads of a company or website as CSV, and see which ones are new.
+
 ## Endpoints
 
 <!-- endpoints:start -->
