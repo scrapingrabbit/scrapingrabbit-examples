@@ -7,7 +7,7 @@ import requests
 
 res = requests.get(
     "https://api.scrapingrabbit.com/v1/snapchat/profile",
-    params={"username":"kyliejenner"},
+    params={"username":"nba"},
     headers={"x-api-key": os.environ["SCRAPINGRABBIT_API_KEY"]},
     timeout=60,
 )

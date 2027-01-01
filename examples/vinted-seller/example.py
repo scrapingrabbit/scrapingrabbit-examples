@@ -7,7 +7,7 @@ import requests
 
 res = requests.get(
     "https://api.scrapingrabbit.com/v1/vinted/seller",
-    params={"seller":"149089468"},
+    params={"seller":"169150633"},
     headers={"x-api-key": os.environ["SCRAPINGRABBIT_API_KEY"]},
     timeout=60,
 )

@@ -1,5 +1,5 @@
 // Node 18 or newer. Needs SCRAPINGRABBIT_API_KEY in the environment.
-const params = new URLSearchParams({"username":"kyliejenner"});
+const params = new URLSearchParams({"username":"nba"});
 const res = await fetch(`https://api.scrapingrabbit.com/v1/snapchat/profile?${params}`, {
   headers: { "x-api-key": process.env.SCRAPINGRABBIT_API_KEY },
 });

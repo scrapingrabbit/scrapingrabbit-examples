@@ -7,7 +7,7 @@ import requests
 
 res = requests.get(
     "https://api.scrapingrabbit.com/v1/google/finance",
-    params={"ticker":"AAPL:NASDAQ"},
+    params={"ticker":"MSFT:NASDAQ"},
     headers={"x-api-key": os.environ["SCRAPINGRABBIT_API_KEY"]},
     timeout=90,
 )

@@ -7,7 +7,7 @@ import requests
 
 res = requests.get(
     "https://api.scrapingrabbit.com/v1/social-profiles/emails",
-    params={"platform":"instagram","handle":"natgeo"},
+    params={"platform":"instagram","handle":"mozilla"},
     headers={"x-api-key": os.environ["SCRAPINGRABBIT_API_KEY"]},
     timeout=60,
 )

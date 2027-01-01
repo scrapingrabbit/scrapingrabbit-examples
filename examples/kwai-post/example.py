@@ -7,7 +7,7 @@ import requests
 
 res = requests.get(
     "https://api.scrapingrabbit.com/v1/kwai/post",
-    params={"url":"https://www.kwai.com/@dicademeikefacil/video/5201807681780046313"},
+    params={"url":"https://www.kwai.com/@flamengo/video/5214192579518315822"},
     headers={"x-api-key": os.environ["SCRAPINGRABBIT_API_KEY"]},
     timeout=60,
 )

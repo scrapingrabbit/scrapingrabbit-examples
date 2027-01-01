@@ -2,4 +2,4 @@
 # Needs SCRAPINGRABBIT_API_KEY in the environment.
 curl -sG "https://api.scrapingrabbit.com/v1/google/finance" \
   -H "x-api-key: $SCRAPINGRABBIT_API_KEY" \
-  --data-urlencode "ticker=AAPL:NASDAQ"
+  --data-urlencode "ticker=MSFT:NASDAQ"

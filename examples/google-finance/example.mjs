@@ -1,5 +1,5 @@
 // Node 18 or newer. Needs SCRAPINGRABBIT_API_KEY in the environment.
-const params = new URLSearchParams({"ticker":"AAPL:NASDAQ"});
+const params = new URLSearchParams({"ticker":"MSFT:NASDAQ"});
 const res = await fetch(`https://api.scrapingrabbit.com/v1/google/finance?${params}`, {
   headers: { "x-api-key": process.env.SCRAPINGRABBIT_API_KEY },
 });
