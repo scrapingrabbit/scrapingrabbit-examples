@@ -1,0 +1,500 @@
+{
+  "name": "New transcripts from a YouTube channel, each video paid once",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "c4e42b97-4c33-4dc5-8ba0-3b2b649aeb62",
+      "name": "Every day",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "addb776b-173a-44f2-877d-d5956c8a3006",
+      "name": "Try it now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "40ec7c1e-89b5-4f1d-8d09-6298aa245ce3",
+              "name": "channel",
+              "value": "@NASA",
+              "type": "string"
+            },
+            {
+              "id": "d3907a97-193c-4d0f-8f94-22e6621f7771",
+              "name": "newestVideos",
+              "value": 5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "74a883a0-37bc-427f-8189-1ab654a753d3",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Channel transcripts",
+        "columns": {
+          "column": [
+            {
+              "name": "video_id",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "link",
+              "type": "string"
+            },
+            {
+              "name": "transcript",
+              "type": "string"
+            },
+            {
+              "name": "language",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "47df4e2b-d282-47ef-8844-03c7a612ec80",
+      "name": "Create or reuse the table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.scrapingrabbit.com/v1/youtube/channel/videos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "channel_id",
+              "value": "={{ $('Settings').first().json.channel }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 40000
+        }
+      },
+      "id": "2e86936d-e618-4e59-86a7-30571694a464",
+      "name": "List the newest videos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data.videos",
+        "options": {}
+      },
+      "id": "85813c4e-0909-4e2b-8b06-69637120dccd",
+      "name": "One item per video",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        960,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": "={{ $('Settings').first().json.newestVideos }}"
+      },
+      "id": "eb16cbb8-94d3-475f-8446-31e9da79adaa",
+      "name": "Keep the newest",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Create or reuse the table').first().json.id }}"
+        },
+        "matchType": "anyCondition",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "video_id",
+              "keyValue": "={{ $json.id }}"
+            }
+          ]
+        }
+      },
+      "id": "519cedec-7a1f-461c-8b34-de215f2e62dd",
+      "name": "Only new videos",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.scrapingrabbit.com/v1/youtube/transcript",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "=https://www.youtube.com/watch?v={{ $json.id }}"
+            },
+            {
+              "name": "format",
+              "value": "text"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 40000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 7000
+            }
+          }
+        }
+      },
+      "id": "aae9f7a6-c823-4345-89b5-08efc262769f",
+      "name": "Get the transcript",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1680,
+        200
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eb29bfdc-f206-4f3e-8da2-428c8cc2d11f",
+              "name": "video_id",
+              "value": "={{ $('Only new videos').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "2f8ae7c9-1e56-4840-87dc-2d2994a803be",
+              "name": "title",
+              "value": "={{ $('Only new videos').item.json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "4495902d-d05e-4983-82fc-9db576730ad7",
+              "name": "link",
+              "value": "=https://www.youtube.com/watch?v={{ $('Only new videos').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "fe332165-8df2-4735-8b0c-984a80d3f1e4",
+              "name": "transcript",
+              "value": "={{ $json.data.text }}",
+              "type": "string"
+            },
+            {
+              "id": "724413ca-0585-45d8-8630-4a7182371fc9",
+              "name": "language",
+              "value": "={{ $json.data.language }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3b658053-219a-46f5-8842-17caf276f5af",
+      "name": "Choose table columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1920,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Create or reuse the table').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "dbd3bd8a-68d7-41a3-80cd-aaf9ddd7d4f3",
+      "name": "Save the transcript",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2160,
+        100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d6c92918-d662-4a9f-84a1-bfb10feb380a",
+      "name": "Your next step",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2400,
+        100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "63de5eef-da68-4aa3-8d26-e4f5ec8dd134",
+      "name": "Not saved, tried again next time",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## New transcripts from a YouTube channel, each video paid once\n\nFor people who follow a channel for research, a newsletter or an AI knowledge base. Every day the workflow looks at the newest videos and gets the transcript of the ones it has not seen.\n\n### How it works\n1. The ScrapingRabbit API lists the channel's newest videos.\n2. A data table knows the videos you already have. They stop **before** the paid transcript call.\n3. The transcript of each new video is saved to the table and passed on to your next step.\n\n### Setup\n1. Get a [ScrapingRabbit API key](https://scrapingrabbit.com/dashboard/keys).\n2. In **List the newest videos**, create a **Header Auth** credential: Name `x-api-key`, Value your key. Choose the same credential in **Get the transcript**.\n3. Put your channel in **Settings**.\n4. Click **Execute workflow** once, then **Publish** it for the daily run.\n\n### Cost\n10 credits a day for the list, and 10 for each new transcript. The first run with 5 videos: up to 60. A video without captions costs nothing.\n\n### Change it\nMore videos a day than 5? Raise **newestVideos** (up to about 30). Replace **Your next step** with a summary, a document or a message.",
+        "height": 720,
+        "width": 580
+      },
+      "id": "d4b1ea57-08dd-4329-80a8-5188b45aff6f",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Why nothing is paid twice\n**Only new videos** asks the table before the paid call. The table also works when you start the workflow by hand.\n\nDelete a row and its video is fetched again.",
+        "height": 220,
+        "width": 480
+      },
+      "id": "6a495e2b-a40d-4d0a-804c-0eef23b4ace8",
+      "name": "Note: paid once",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### No transcript\nOften the video is new and has no captions yet. It is not saved, so the next run tries it again. A failed call costs nothing.",
+        "height": 180,
+        "width": 440
+      },
+      "id": "15704a8e-4698-4d9b-8d7d-08bddcc5a17d",
+      "name": "Note: no transcript",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1880,
+        500
+      ]
+    }
+  ],
+  "connections": {
+    "Every day": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Create or reuse the table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or reuse the table": {
+      "main": [
+        [
+          {
+            "node": "List the newest videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List the newest videos": {
+      "main": [
+        [
+          {
+            "node": "One item per video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per video": {
+      "main": [
+        [
+          {
+            "node": "Keep the newest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep the newest": {
+      "main": [
+        [
+          {
+            "node": "Only new videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only new videos": {
+      "main": [
+        [
+          {
+            "node": "Get the transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Try it now": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose table columns": {
+      "main": [
+        [
+          {
+            "node": "Save the transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the transcript": {
+      "main": [
+        [
+          {
+            "node": "Your next step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the transcript": {
+      "main": [
+        [
+          {
+            "node": "Choose table columns",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not saved, tried again next time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

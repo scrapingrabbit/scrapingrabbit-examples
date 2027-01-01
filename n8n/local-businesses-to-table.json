@@ -1,0 +1,646 @@
+{
+  "name": "Local businesses from Google Maps in a table, each saved once",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "87c41c01-e481-4f78-8aaf-d59b807795cf",
+      "name": "Every Monday",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "addb776b-173a-44f2-877d-d5956c8a3006",
+      "name": "Try it now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "32479bd6-0cba-4ae0-8d45-dcbd56f307e0",
+              "name": "searches",
+              "value": "[\"dentist in Leeds\", \"dentist in York\"]",
+              "type": "array"
+            },
+            {
+              "id": "4404f1aa-7024-454a-8efe-5792ec262da0",
+              "name": "pagesPerSearch",
+              "value": 2,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "74a883a0-37bc-427f-8189-1ab654a753d3",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Local businesses",
+        "columns": {
+          "column": [
+            {
+              "name": "place_id",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "search",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "phone",
+              "type": "string"
+            },
+            {
+              "name": "website",
+              "type": "string"
+            },
+            {
+              "name": "rating",
+              "type": "number"
+            },
+            {
+              "name": "reviews",
+              "type": "number"
+            },
+            {
+              "name": "address",
+              "type": "string"
+            },
+            {
+              "name": "maps_link",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "47df4e2b-d282-47ef-8844-03c7a612ec80",
+      "name": "Create or reuse the table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1af5fd49-3a0b-4fc8-86af-c7c06582619f",
+              "name": "search",
+              "value": "={{ $('Settings').first().json.searches }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1b3dd7a-ec31-413f-8a4a-6b960f14b292",
+      "name": "Read the searches",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        720,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "search",
+        "options": {}
+      },
+      "id": "c6e1d58e-f530-40de-8bbf-16bb50b35282",
+      "name": "One item per search",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        960,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.scrapingrabbit.com/v1/google/maps",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.search }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 40000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 7000
+            }
+          },
+          "pagination": {
+            "pagination": {
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "type": "qs",
+                    "name": "page",
+                    "value": "={{ $pageCount + 1 }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ !$response.body.data.has_more }}",
+              "limitPagesFetched": true,
+              "maxRequests": "={{ $('Settings').first().json.pagesPerSearch }}",
+              "requestInterval": 7000
+            }
+          }
+        }
+      },
+      "id": "48de942e-f2f3-408f-8a50-d795e40cf3e1",
+      "name": "Search Google Maps",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1200,
+        200
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data.local_results",
+        "options": {}
+      },
+      "id": "e732dd0a-2e61-41f7-86f1-3fec04a6033f",
+      "name": "One item per business",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e65e9620-246b-4d0e-8c12-57dc46197db5",
+              "name": "place_id",
+              "value": "={{ $json.place_id || $json.data_id || $json.title + ', ' + $json.address }}",
+              "type": "string"
+            },
+            {
+              "id": "763fb454-3262-4d5d-8926-dac1863741cf",
+              "name": "name",
+              "value": "={{ $json.title ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "1af5fd49-3a0b-4fc8-86af-c7c06582619f",
+              "name": "search",
+              "value": "={{ $('One item per search').item.json.search }}",
+              "type": "string"
+            },
+            {
+              "id": "5a05ec02-2dc4-4df8-890f-53c7978f573c",
+              "name": "type",
+              "value": "={{ $json.type ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "047b7bf0-8b1e-4bf1-8aac-2632dbd43538",
+              "name": "phone",
+              "value": "={{ $json.phone ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "9457241a-405b-41d2-84c1-bad6f74a5cb3",
+              "name": "website",
+              "value": "={{ $json.website ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "45738ca7-b936-4f0f-8dde-8ded2e2859c5",
+              "name": "rating",
+              "value": "={{ $json.rating ?? null }}",
+              "type": "number"
+            },
+            {
+              "id": "ab468009-6e3f-4e45-882a-c62454427924",
+              "name": "reviews",
+              "value": "={{ $json.reviews ?? null }}",
+              "type": "number"
+            },
+            {
+              "id": "f251e588-7029-4c89-8114-384dfa318e27",
+              "name": "address",
+              "value": "={{ $json.address ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f0467139-0d9f-4353-8b64-93d18e7cede7",
+              "name": "maps_link",
+              "value": "=https://www.google.com/maps/search/?api=1&query={{ encodeURIComponent($json.title) }}&query_place_id={{ $json.place_id ?? '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3b658053-219a-46f5-8842-17caf276f5af",
+      "name": "Choose table columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1920,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "removeDuplicateInputItems",
+        "compare": "selectedFields",
+        "fieldsToCompare": "place_id",
+        "options": {}
+      },
+      "id": "e0938dd1-3d94-4dc3-8dae-f16dc7bbf843",
+      "name": "Drop repeats between searches",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Create or reuse the table').first().json.id }}"
+        },
+        "matchType": "anyCondition",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "place_id",
+              "keyValue": "={{ $json.place_id }}"
+            }
+          ]
+        }
+      },
+      "id": "0583a9f5-cdef-41a1-84ba-42fc697f3122",
+      "name": "Only new businesses",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2400,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Create or reuse the table').first().json.id }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "a8a749c0-8eb1-4175-88e4-49cb62d7846a",
+      "name": "Save the business",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d6c92918-d662-4a9f-84a1-bfb10feb380a",
+      "name": "Your next step",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "3389e019-402a-4b4d-88ca-1de102effd5f",
+              "leftValue": "={{ $json.success === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9ac06ddb-1358-4335-8230-8563b9170be2",
+      "name": "Did it load?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $('One item per search').item.json.search }}: {{ $json.message || $json.error?.message || $json.error || 'no answer' }}"
+      },
+      "id": "fcc4f6aa-5b46-4301-8178-1d961c0b3ece",
+      "name": "Say which search failed",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Local businesses from Google Maps in a table, each saved once\n\nFor agencies, sales teams and anyone who needs the businesses of one trade in some towns, and wants to hear about the ones that are new to the list.\n\n### How it works\n1. Every Monday it runs your searches, such as \"dentist in Leeds\", on Google Maps through the ScrapingRabbit API.\n2. A data table knows the businesses you have, by Google's place ID. Only new ones are saved.\n3. The new ones go on to your next step.\n\nIf a search fails, the others are still saved. The run then ends with an error that names the search. A failed call costs nothing.\n\n### Setup\n1. Get a [ScrapingRabbit API key](https://scrapingrabbit.com/dashboard/keys).\n2. In **Search Google Maps**, create a **Header Auth** credential: Name `x-api-key`, Value your key.\n3. Put your searches in **Settings**: always a trade and a place.\n4. Click **Execute workflow** once, then **Publish** it for the weekly run.\n\n### Cost\n10 credits for each page of about 20 businesses. Two searches with two pages: up to 40 credits a week.",
+        "height": 800,
+        "width": 580
+      },
+      "id": "d4b1ea57-08dd-4329-80a8-5188b45aff6f",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### New to your list\nGoogle does not always show the same businesses. A new row can be a business that just opened, or an old one that was not in the results before.\n\nDelete a row and the business is saved again when it is found.",
+        "height": 220,
+        "width": 480
+      },
+      "id": "a9012537-d600-4f02-8b8f-8461e1fab11f",
+      "name": "Note: new to your list",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2340,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Ideas\nWebsite designers: add a Filter step that keeps the rows with an empty **website**.\n\nReplace **Your next step** with a sheet, your CRM or a message. A phone number or website is only there when the business published it.",
+        "height": 220,
+        "width": 440
+      },
+      "id": "a9226fcd-90a1-4254-8202-997c3eca05bc",
+      "name": "Note: your next step",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2840,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Create or reuse the table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or reuse the table": {
+      "main": [
+        [
+          {
+            "node": "Read the searches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the searches": {
+      "main": [
+        [
+          {
+            "node": "One item per search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per search": {
+      "main": [
+        [
+          {
+            "node": "Search Google Maps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Try it now": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Google Maps": {
+      "main": [
+        [
+          {
+            "node": "Did it load?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Say which search failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Did it load?": {
+      "main": [
+        [
+          {
+            "node": "One item per business",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Say which search failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per business": {
+      "main": [
+        [
+          {
+            "node": "Choose table columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose table columns": {
+      "main": [
+        [
+          {
+            "node": "Drop repeats between searches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drop repeats between searches": {
+      "main": [
+        [
+          {
+            "node": "Only new businesses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only new businesses": {
+      "main": [
+        [
+          {
+            "node": "Save the business",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the business": {
+      "main": [
+        [
+          {
+            "node": "Your next step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

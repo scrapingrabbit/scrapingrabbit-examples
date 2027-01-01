@@ -7,7 +7,7 @@ import requests
 
 res = requests.get(
     "https://api.scrapingrabbit.com/v1/kwai/profile",
-    params={"username":"dicademeikefacil"},
+    params={"username":"flamengo"},
     headers={"x-api-key": os.environ["SCRAPINGRABBIT_API_KEY"]},
     timeout=60,
 )

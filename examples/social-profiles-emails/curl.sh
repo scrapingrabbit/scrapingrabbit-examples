@@ -3,4 +3,4 @@
 curl -sG "https://api.scrapingrabbit.com/v1/social-profiles/emails" \
   -H "x-api-key: $SCRAPINGRABBIT_API_KEY" \
   --data-urlencode "platform=instagram" \
-  --data-urlencode "handle=natgeo"
+  --data-urlencode "handle=mozilla"

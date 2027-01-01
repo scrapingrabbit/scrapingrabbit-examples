@@ -1,5 +1,5 @@
 // Node 18 or newer. Needs SCRAPINGRABBIT_API_KEY in the environment.
-const params = new URLSearchParams({"url":"https://www.kwai.com/@dicademeikefacil/video/5201807681780046313"});
+const params = new URLSearchParams({"url":"https://www.kwai.com/@flamengo/video/5214192579518315822"});
 const res = await fetch(`https://api.scrapingrabbit.com/v1/kwai/post?${params}`, {
   headers: { "x-api-key": process.env.SCRAPINGRABBIT_API_KEY },
 });

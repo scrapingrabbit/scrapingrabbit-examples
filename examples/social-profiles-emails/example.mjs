@@ -1,5 +1,5 @@
 // Node 18 or newer. Needs SCRAPINGRABBIT_API_KEY in the environment.
-const params = new URLSearchParams({"platform":"instagram","handle":"natgeo"});
+const params = new URLSearchParams({"platform":"instagram","handle":"mozilla"});
 const res = await fetch(`https://api.scrapingrabbit.com/v1/social-profiles/emails?${params}`, {
   headers: { "x-api-key": process.env.SCRAPINGRABBIT_API_KEY },
 });
