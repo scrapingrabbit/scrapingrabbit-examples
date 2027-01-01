@@ -23,6 +23,7 @@ A call costs the credits listed below. You pay only for successful calls. Failed
 Finished scripts that do one job, each in its own repository:
 
 - [google-ads-transparency-scraper](https://github.com/scrapingrabbit/google-ads-transparency-scraper): save the Google ads of a company or website as CSV, and see which ones are new.
+- [forex-factory-calendar-history](https://github.com/scrapingrabbit/forex-factory-calendar-history): save the Forex Factory economic calendar since 2007 as one CSV: actual, forecast, previous and release time.
 
 ## n8n workflows
 
